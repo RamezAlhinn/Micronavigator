@@ -31,3 +31,6 @@ evaluation/*_path.png
 # OS
 .DS_Store
 Thumbs.db
+
+# README media
+!docs/media/*.png
