@@ -11,25 +11,31 @@
 
 </div>
 
-An autonomous path planning system that generates collision-free trajectories using potential field theory — accounting for robot geometry and obstacle constraints.
+An autonomous path planning system that generates collision-free trajectories using potential field theory, accounting for robot geometry and obstacle constraints.
+
+<p align="center">
+  <img src="docs/media/maze_navigation.gif" alt="Robot following the planned path through the complex maze scenario" width="620">
+</p>
+
+**Example result (complex maze, 32 × 40 grid, 448 obstacle cells):** a collision-free 59-step path, planned in about 60 ms after exploring 394 nodes.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🧭 **Potential Field Algorithm** — Smooth, collision-free path generation
-- 📏 **Configurable Robot Dimensions** — Variable sizes with automatic obstacle inflation
-- 📊 **Performance Analytics** — Path length, computation time, success metrics
-- 🎨 **Visualization Suite**:
+- **Potential field algorithm:** Smooth, collision-free path generation
+- **Configurable robot dimensions:** Variable sizes with automatic obstacle inflation
+- **Performance analytics:** Path length, computation time, success metrics
+- **Visualization suite:**
   - Static path visualizations with scenario details
   - Animated GIF of robot movement
   - Benchmark & comparison charts
-- 🏃 **Flexible Runner** — Single or batched scenario execution
-- 📤 **CSV Export** — Compatible with robot control systems
+- **Flexible runner:** Single or batched scenario execution
+- **CSV export:** Compatible with robot control systems
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 conda create -n micronavigator python=3.11
@@ -48,7 +54,7 @@ python run_scenarios.py 1 3 5
 
 ---
 
-## 📂 Structure
+## Structure
 
 ```
 ├── planner/         # Core path planning algorithms
@@ -63,7 +69,7 @@ python run_scenarios.py 1 3 5
 
 ---
 
-## 🧪 Scenarios
+## Scenarios
 
 | # | Scenario | Description |
 |---|----------|-------------|
@@ -72,11 +78,18 @@ python run_scenarios.py 1 3 5
 | 3 | Complex Maze | Multi-turn maze solving |
 | 4 | Dense Obstacle Field | High-density obstacle avoidance |
 | 5 | Narrow Gap Challenge | Precision maneuvering |
+| 6 | Large-Scale Environment | Extended-range planning |
+
+Scenarios 7–12 are faster, low-resolution versions of 1–6.
+
+<p align="center">
+  <img src="docs/media/narrow_gap_path.png" alt="Planned path through the narrow gap scenario" width="520">
+</p>
 
 See [QUICKSTART.md](QUICKSTART.md) for detailed walkthroughs.
 
 ---
 
-## 📜 License
+## License
 
 MIT
