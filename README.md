@@ -1,95 +1,71 @@
-<div align="center">
-
 # Micro-Navigator
 
-> **Potential field path planning for rectangular robots in grid environments**
-
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)]()
-[![License](https://img.shields.io/badge/License-MIT-blue)]()
-[![Algorithms](https://img.shields.io/badge/Algorithms-Potential%20Field-success)]()
-[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)]()
-
-</div>
-
-An autonomous path planning system that generates collision-free trajectories using potential field theory, accounting for robot geometry and obstacle constraints.
+Path planning for a rectangular robot in a grid world: A* search guided by an artificial potential field, so the route heads for the goal and keeps its distance from walls.
 
 <p align="center">
-  <img src="docs/media/maze_navigation.gif" alt="Robot following the planned path through the complex maze scenario" width="620">
+  <img src="docs/media/maze_navigation.gif" alt="A 3 by 3 cell robot following its planned path through the maze" width="620">
 </p>
+<p align="center"><em>A 3×3-cell robot in the maze scenario, planned in about 50 ms.</em></p>
 
-**Example result (complex maze, 32 × 40 grid, 448 obstacle cells):** a collision-free 59-step path, planned in about 60 ms after exploring 394 nodes.
+## Why combine the two?
 
----
+- **A potential field alone** pulls the robot towards the goal and pushes it away from obstacles, but it gets stuck in local minima, such as a dead end.
+- **A\* alone** finds the shortest route, but it hugs every wall on the way.
+- **Together:** the field becomes the A* heuristic. The search can back out of dead ends, and cells close to obstacles cost more, so the path keeps some clearance.
 
-## Features
+The trade-off is that the path is no longer guaranteed to be the shortest. The table shows how much that costs.
 
-- **Potential field algorithm:** Smooth, collision-free path generation
-- **Configurable robot dimensions:** Variable sizes with automatic obstacle inflation
-- **Performance analytics:** Path length, computation time, success metrics
-- **Visualization suite:**
-  - Static path visualizations with scenario details
-  - Animated GIF of robot movement
-  - Benchmark & comparison charts
-- **Flexible runner:** Single or batched scenario execution
-- **CSV export:** Compatible with robot control systems
+## Results
 
----
+Measured with a 3×3-cell robot. "Shortest" comes from Dijkstra on the same map.
 
-## Quick Start
+| Scenario | Grid | Path length | Shortest | Detour | Planning time |
+|---|---|---|---|---|---|
+| 1 Open space | 12 × 36 | 32.0 | 32.0 | 0% | 4 ms |
+| 2 Corridor | 12 × 56 | 52.8 | 52.8 | 0% | 17 ms |
+| 3 Complex maze | 32 × 40 | 62.5 | 61.3 | 2% | 48 ms |
+| 4 Dense obstacles | 28 × 48 | 60.0 | 59.5 | 1% | 56 ms |
+| 5 Narrow gap | 20 × 40 | 49.3 | 48.1 | 2% | 21 ms |
+| 6 Large environment | 44 × 60 | 97.7 | 86.6 | 13% | 222 ms |
+
+All six paths are collision-free. Times are from one ordinary CPU in pure Python and will vary.
+
+## How it works
+
+1. **Inflate obstacles** by the robot's footprint, so the robot can be planned as a single point.
+2. **Compute the potential field:** attraction grows with distance to the goal, repulsion grows near obstacles.
+3. **Search with A\*** on the 8-connected grid, using the field as the heuristic. If A* finds nothing, steepest descent is the fallback.
+4. **Export** the path as CSV, plus a plot, an animation and a benchmark chart.
+
+## Run it
 
 ```bash
-conda create -n micronavigator python=3.11
-conda activate micronavigator
 pip install -r requirements.txt
 
-# List scenarios
-python run_scenarios.py --list
-
-# Run a single scenario
-python run_scenarios.py 1
-
-# Run multiple
-python run_scenarios.py 1 3 5
+python run_scenarios.py --list     # show all 12 scenarios
+python run_scenarios.py 3          # run one
+python run_scenarios.py 1 3 5      # run several
 ```
 
----
+Results are written to `output/`. The scenarios use a 1×1 robot by default. To reproduce the numbers above, set `robot_width` and `robot_height` to 3 in `run_scenarios.py`. Scenarios 7–12 are small, fast maps meant for the 1×1 robot.
+
+## Known limits
+
+- The robot does not rotate, so its footprint keeps the same orientation.
+- Use odd footprint sizes. Inflation rounds down, so a 2-cell robot is treated as 1 cell and a 4-cell robot as 3.
 
 ## Structure
 
-```
-├── planner/         # Core path planning algorithms
-├── map/             # Grid maps & scenario definitions
-├── robot/           # Robot geometry & path export
-├── visualization/   # Rendering & plotting
-├── evaluation/      # Benchmarking & metrics
-├── config/          # Parameters & constants
-├── run_scenarios.py # Entry point
-└── requirements.txt
+```text
+planner/         potential field, A* path extraction, statistics
+robot/           footprint inflation, path export
+map/             scenario maps and loader
+visualization/   plots, animation, benchmark charts
+evaluation/      metrics
 ```
 
----
-
-## Scenarios
-
-| # | Scenario | Description |
-|---|----------|-------------|
-| 1 | Open Space Navigation | Obstacle-free pathfinding |
-| 2 | Corridor Traversal | Constrained passage navigation |
-| 3 | Complex Maze | Multi-turn maze solving |
-| 4 | Dense Obstacle Field | High-density obstacle avoidance |
-| 5 | Narrow Gap Challenge | Precision maneuvering |
-| 6 | Large-Scale Environment | Extended-range planning |
-
-Scenarios 7–12 are faster, low-resolution versions of 1–6.
-
-<p align="center">
-  <img src="docs/media/narrow_gap_path.png" alt="Planned path through the narrow gap scenario" width="520">
-</p>
-
-See [QUICKSTART.md](QUICKSTART.md) for detailed walkthroughs.
-
----
+The [project report](AINProjectDoc.pdf) covers the method in detail. Built for the Intelligent Robotics course at Technische Hochschule Ingolstadt.
 
 ## License
 
-MIT
+[MIT](LICENSE)
