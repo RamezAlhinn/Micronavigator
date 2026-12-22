@@ -28,7 +28,7 @@ Measured with a 3×3-cell robot. "Shortest" comes from Dijkstra on the same map.
 | 5 Narrow gap | 20 × 40 | 49.3 | 48.1 | 2% | 21 ms |
 | 6 Large environment | 44 × 60 | 97.7 | 86.6 | 13% | 222 ms |
 
-All six paths are collision-free. Times are from one ordinary CPU in pure Python and will vary.
+All six paths clear every obstacle. Times are from one ordinary CPU in pure Python and will vary.
 
 ## How it works
 
@@ -52,6 +52,7 @@ Results are written to `output/`. The scenarios use a 1×1 robot by default. To 
 ## Known limits
 
 - The robot does not rotate, so its footprint keeps the same orientation.
+- Only obstacles are inflated, not the map border, so a large robot can overhang the edge of the map.
 - Use odd footprint sizes. Inflation rounds down, so a 2-cell robot is treated as 1 cell and a 4-cell robot as 3.
 
 ## Structure
@@ -64,7 +65,7 @@ visualization/   plots, animation, benchmark charts
 evaluation/      metrics
 ```
 
-The [project report](AINProjectDoc.pdf) covers the method in detail. Built for the Intelligent Robotics course at Technische Hochschule Ingolstadt.
+The [quick start](QUICKSTART.md) has more examples, and the [project report](AINProjectDoc.pdf) covers the method in detail. Built for the Intelligent Robotics course at Technische Hochschule Ingolstadt.
 
 ## License
 
